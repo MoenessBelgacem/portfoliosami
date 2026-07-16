@@ -1,0 +1,124 @@
+/* Portfolio Sami Drira 2026 - Pixel-perfect replica */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    background: #000;
+}
+
+#portfolio {
+    width: 1920px;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 0;
+    font-size: 0;
+}
+
+.slice {
+    display: block;
+    width: 1920px;
+    max-width: 100%;
+    height: auto;
+    border: none;
+    outline: none;
+}
+
+/* Eliminate any gap between images */
+img.slice + img.slice {
+    margin-top: -1px;
+}
+
+@media (max-width: 1920px) {
+    #portfolio {
+        width: 100%;
+    }
+    .slice {
+        width: 100%;
+    }
+}
+
+/* Transparent Overlay Navigation */
+#sticky-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    z-index: 1000;
+}
+
+.header-bg {
+    display: none; /* No background needed, let the image show through */
+}
+
+.nav-links {
+    position: relative;
+    width: 100%;
+    max-width: 1920px;
+    height: 100%;
+    margin: 0 auto;
+}
+
+.nav-zone {
+    position: absolute;
+    top: 30px; /* Adjust top padding where the text actually is */
+    height: 80px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+.anchor {
+    visibility: hidden;
+}
+
+/* Scroll to top button */
+#scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+#scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#scroll-to-top:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+#scroll-to-top svg {
+    width: 24px;
+    height: 24px;
+}
